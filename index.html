@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIA 달러 연금보험 제안 타당성 분석</title>
+    
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM (Production) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel (In-Browser JSX Compiler) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- Inline Icon Components (Replacing lucide-react dependency) ---
+        const ShieldAlert = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-2 7-2 2.5 0 4.5 1.2 7 2a1 1 0 0 1 1 1v7Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        );
+        const CheckCircle = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+        );
+        const AlertTriangle = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        );
+        const Wallet = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        );
+        const ShieldCheck = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-2 7-2 2.5 0 4.5 1.2 7 2a1 1 0 0 1 1 1v7Z"/><path d="m9 12 2 2 4-4"/></svg>
+        );
+        const Banknote = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+        );
+        const XCircle = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+        );
+        const Lightbulb = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.9 1.2 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        );
+
+        // --- Main App Component ---
+        function App() {
+            return (
+                <div className="min-h-screen p-4 md:p-8 font-sans text-slate-800">
+                    <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+                        
+                        {/* Header */}
+                        <div className="bg-slate-900 text-white p-8">
+                            <h1 className="text-3xl font-bold tracking-tight mb-3">AIA 달러 연금보험 제안 타당성 분석</h1>
+                            <p className="text-slate-300 font-medium text-lg">CFO Review: 자산-부채 불일치 및 포트폴리오 리스크 평가</p>
+                        </div>
+
+                        <div className="p-8 space-y-10">
+                            
+                            {/* Section 1: Current State */}
+                            <section>
+                                <h2 className="text-2xl font-bold border-b-2 border-blue-100 pb-3 mb-6 flex items-center text-slate-800">
+                                    <Wallet className="w-7 h-7 mr-3 text-blue-600" />
+                                    1. 현재 재무 상태 진단: 견고한 장기 투자 시스템
+                                </h2>
+                                
+                                <p className="text-slate-600 mb-6 text-lg leading-relaxed">
+                                    지혜님은 현재 <b>연간 약 2,900만 원</b>을 세제 혜택이 있는 장기 계좌에 체계적으로 분산 납입하고 있습니다. 이는 은퇴 자금 마련 및 과세 이연을 위한 매우 견고하고 합리적인 포트폴리오입니다.
+                                </p>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    {/* 장기 자금 */}
+                                    <div className="bg-blue-50 p-6 rounded-xl border border-blue-200 shadow-sm">
+                                        <div className="flex items-center mb-4">
+                                            <CheckCircle className="w-6 h-6 text-blue-600 mr-2" />
+                                            <h3 className="font-bold text-blue-900 text-lg">비유동성 장기 자산 (구축 완료)</h3>
+                                        </div>
+                                        <ul className="space-y-3 text-blue-800 font-medium">
+                                            <li className="flex justify-between bg-white p-3 rounded shadow-sm">
+                                                <span>ISA (S&P 500 등)</span> <span>연 2,000만 원</span>
+                                            </li>
+                                            <li className="flex justify-between bg-white p-3 rounded shadow-sm">
+                                                <span>연금저축 / IRP</span> <span>연 900만 원</span>
+                                            </li>
+                                            <li className="flex justify-between bg-white p-3 rounded shadow-sm">
+                                                <span>노란우산공제</span> <span>최대 한도 납입중</span>
+                                            </li>
+                                        </ul>
+                                        <p className="mt-4 text-sm text-blue-700 leading-relaxed">
+                                            <b>특성:</b> 강력한 절세 혜택이 있으나, 55세 이후 또는 특정 요건 충족 시에만 인출이 가능한 <b>장기 묶임 자금</b>입니다. 장기 투자는 이미 한도 수준으로 충분히 실행 중입니다.
+                                        </p>
+                                    </div>
+
+                                    {/* 단기 자금 */}
+                                    <div className="bg-amber-50 p-6 rounded-xl border border-amber-200 shadow-sm">
+                                        <div className="flex items-center mb-4">
+                                            <AlertTriangle className="w-6 h-6 text-amber-600 mr-2" />
+                                            <h3 className="font-bold text-amber-900 text-lg">단기/중기 부채 (유동성 필요)</h3>
+                                        </div>
+                                        <ul className="space-y-3 text-amber-800 font-medium">
+                                            <li className="flex justify-between bg-white p-3 rounded shadow-sm">
+                                                <span>여행자금 (1~3년 주기)</span> <span>월 100만 원</span>
+                                            </li>
+                                            <li className="flex justify-between bg-white p-3 rounded shadow-sm">
+                                                <span>아이자금 (지속적 발생)</span> <span>월 150만 원</span>
+                                            </li>
+                                        </ul>
+                                        <p className="mt-4 text-sm text-amber-700 leading-relaxed">
+                                            <b>특성:</b> 비교적 가까운 미래에 지속적으로 발생하는 현금 유출(지출) 항목입니다. 따라서 <b>언제든 원금 손실 없이 꺼내 쓸 수 있는 유동성(Liquidity) 확보</b>가 필수적입니다.
+                                        </p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            {/* Section 2: THE MAIN CRITIQUE */}
+                            <section>
+                                <h2 className="text-2xl font-bold border-b-2 border-red-100 pb-3 mb-6 flex items-center text-slate-800">
+                                    <ShieldAlert className="w-7 h-7 mr-3 text-red-600" />
+                                    2. AIA 제안의 치명적 결함: 자산-부채 듀레이션 불일치
+                                </h2>
+                                
+                                <div className="bg-red-50 p-6 md:p-8 rounded-2xl border-2 border-red-500 shadow-md relative overflow-hidden">
+                                    <div className="absolute top-0 right-0 bg-red-500 text-white px-4 py-1 rounded-bl-xl font-bold text-sm">
+                                        CFO 경고
+                                    </div>
+                                    
+                                    <h3 className="text-xl font-bold text-red-900 mb-4 flex items-center">
+                                        <XCircle className="w-6 h-6 mr-2" />
+                                        단기 유동성 자금을 10년 만기 비유동성 자산에 투입하는 오류
+                                    </h3>
+                                    
+                                    <p className="text-red-800 text-lg leading-relaxed mb-6">
+                                        이 제안의 가장 큰 문제는, 단기적으로 지출되어야 할 현금흐름(여행/아이자금)을 <b>최소 10년간 자본이 잠기는 '연금보험'</b>에 투입하라고 권유한 점입니다.
+                                    </p>
+
+                                    <div className="bg-white p-5 rounded-xl border border-red-200 mb-6">
+                                        <h4 className="font-bold text-slate-800 mb-2">연금보험의 구조적 페널티:</h4>
+                                        <ul className="space-y-2 text-slate-600">
+                                            <li>• <b>해약공제액:</b> 10년 이내 조기 해지 시 납입 원금에서 막대한 수수료가 차감되어 원금 손실이 발생합니다.</li>
+                                            <li>• <b>비과세 조건:</b> 이자소득세 면제 혜택은 오직 10년 이상 계약을 유지했을 때만 유효합니다.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div className="bg-red-100 p-5 rounded-xl text-red-900 font-medium text-lg leading-relaxed">
+                                        결론적으로 1~3년 내, 혹은 수시로 써야 할 목적 자금을 10년간 해지가 불가능한 상품에 묶어두는 것은 기본적인 자산 관리 원칙에 위배되는 잘못된 재무 설계입니다.
+                                    </div>
+                                </div>
+                            </section>
+
+                            {/* Section 3: Hidden Costs */}
+                            <section>
+                                <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-3 mb-6 flex items-center text-slate-800">
+                                    <Lightbulb className="w-7 h-7 mr-3 text-amber-500" />
+                                    3. 기회비용 평가 (Opportunity Cost)
+                                </h2>
+                                
+                                <div className="bg-slate-100 p-6 rounded-xl border border-slate-200 text-slate-700 leading-relaxed text-lg">
+                                    <p className="mb-4">
+                                        제안서가 강조하는 <b>"5.21%의 확정 달러 이율"</b>은 보험사의 사업비와 모집인 수수료가 먼저 차감된 후, 남은 적립금에만 적용되는 수치입니다. 실효 수익률은 이보다 현저히 낮습니다.
+                                    </p>
+                                    <p className="font-bold text-blue-700 bg-blue-50 p-4 rounded-lg">
+                                        가계 내에 이미 ISA 계좌 등을 통해 수수료율이 매우 낮은(0.0x%) 미국 주식(S&P 500) ETF에 직접 투자하는 시스템과 이해도가 존재합니다. 값비싼 수수료를 지불하며 보험사를 거쳐 달러 자산을 매입할 이유가 없습니다.
+                                    </p>
+                                </div>
+                            </section>
+
+                            {/* Section 4: Actionable Advice */}
+                            <section>
+                                <h2 className="text-2xl font-bold border-b-2 border-slate-100 pb-3 mb-6 flex items-center text-slate-800">
+                                    <CheckCircle className="w-7 h-7 mr-3 text-emerald-600" />
+                                    4. 포트폴리오 최적화 대안 (Action Plan)
+                                </h2>
+                                
+                                <div className="space-y-5">
+                                    
+                                    <div className="flex p-5 border-2 border-emerald-100 rounded-xl bg-emerald-50 items-start">
+                                        <Banknote className="w-10 h-10 text-emerald-600 mr-4 flex-shrink-0 mt-1" />
+                                        <div>
+                                            <h4 className="font-bold text-emerald-900 text-lg mb-2">대안 A: 단기 목적 자금의 유동성 보존</h4>
+                                            <p className="text-emerald-800 leading-relaxed">
+                                                달러 노출(Currency Exposure)을 늘리겠다는 방향성만 채택하십시오. 여행자금과 아이자금은 환금성이 보장되는 <b>'외화예금(달러 예금)'</b>이나 원화/외화 <b>'CMA 계좌'</b>에 예치하여, 언제든 손실 없이 필요할 때 인출할 수 있도록 유동성을 확보해야 합니다.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex p-5 border-2 border-blue-100 rounded-xl bg-blue-50 items-start">
+                                        <ShieldCheck className="w-10 h-10 text-blue-600 mr-4 flex-shrink-0 mt-1" />
+                                        <div>
+                                            <h4 className="font-bold text-blue-900 text-lg mb-2">대안 B: 현재 포트폴리오의 유일한 공백 방어 (정기보험)</h4>
+                                            <p className="text-blue-800 leading-relaxed">
+                                                현재 우리의 재무 계획에 누락된 유일한 리스크는 '유고 시 아이의 양육비 단절'입니다. 이를 방어하기 위해 자본이 크게 묶이는 연금보험이나 종신보험 대신, <b>월 수만 원대의 최소 비용으로 아이가 경제적으로 독립할 시점까지만 사망 보장을 제공하는 '정기보험(Term Life)'</b>을 추가하여 포트폴리오의 구조적 공백을 메워야 합니다.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </section>
+
+                            {/* Conclusion */}
+                            <div className="bg-slate-800 text-white p-8 rounded-2xl text-center shadow-lg mt-8">
+                                <h3 className="text-2xl font-bold mb-4">CFO Final Verdict (최종 결론)</h3>
+                                <p className="text-lg text-slate-300 leading-relaxed">
+                                    제안받으신 <b>AIA 달러 연금보험은 즉각 반려(Reject)</b> 하십시오.<br/><br/>
+                                    현재의 장기 투자 시스템은 이미 최적의 효율로 가동 중입니다. 매월 발생하는 250만 원의 잉여 현금흐름은 무리하게 장기 상품에 묶지 않고, 유동성 유지(대안 A)와 순수 위험 헤지(대안 B) 용도로만 제한하여 운영하는 것이 원칙입니다.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Render the application
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
